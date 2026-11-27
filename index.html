@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LEYDEMY | Admin</title>
+  <link rel="icon" href="./assets/monograma-l.svg">
+  <link rel="stylesheet" href="./assets/style.css">
+</head>
+<body class="adm">
+
+  <div id="login" class="login">
+    <form id="formLogin">
+      <img src="./assets/logo-escuro.svg" alt="LEYDEMY Atelier" width="190">
+      <p class="eyebrow" style="margin:34px 0 26px">Acesso restrito</p>
+      <div id="avisoLogin"></div>
+      <div class="campo">
+        <label for="loginEmail">E-mail</label>
+        <input id="loginEmail" type="email" required autocomplete="username" placeholder="seu@email.com">
+      </div>
+      <div class="campo">
+        <label for="loginSenha">Senha</label>
+        <input id="loginSenha" type="password" required autocomplete="current-password">
+      </div>
+      <button type="submit" class="btn btn-gold">Entrar</button>
+    </form>
+  </div>
+
+  <div id="painel" class="admin" style="display:none">
+    <aside class="sidebar">
+      <img src="./assets/logo-escuro.svg" alt="LEYDEMY Atelier" width="190">
+      <nav aria-label="Seções do painel">
+        <button type="button" data-view="dashboard" class="ativo">Visão geral</button>
+        <button type="button" data-view="produtos">Anúncios</button>
+        <button type="button" data-view="pedidos">Pedidos</button>
+        <button type="button" data-view="config">Configurações</button>
+      </nav>
+      <button type="button" id="btnSair" class="btn btn-outline" style="margin-top:auto">Sair</button>
+    </aside>
+
+    <main class="admin-main">
+
+      <section data-section="dashboard">
+        <p class="eyebrow">Painel administrativo</p>
+        <h1>Bem-vindo de volta.</h1>
+        <div id="avisoDashboard"></div>
+        <div class="cards">
+          <div class="card"><span>Anúncios ativos</span><strong id="cardAtivos">0</strong></div>
+          <div class="card"><span>Esgotados</span><strong id="cardEsgotados">0</strong></div>
+          <div class="card"><span>Pedidos</span><strong id="cardPedidos">0</strong></div>
+          <div class="card"><span>Leads WhatsApp</span><strong id="cardLeads">0</strong></div>
+        </div>
+      </section>
+
+      <section data-section="produtos" style="display:none">
+        <p class="eyebrow">Acervo</p>
+        <h1>Anúncios</h1>
+        <button type="button" id="btnNovo" class="btn btn-gold">Novo anúncio</button>
+
+        <div id="listaProdutos" style="margin-top:26px"></div>
+
+        <form id="formProduto" style="display:none">
+          <div class="form-grid">
+            <div class="campo largo">
+              <label for="inputFotos">Fotografias</label>
+              <div id="dropzone" class="dropzone">Arraste as fotografias ou clique para selecionar</div>
+              <input id="inputFotos" type="file" accept="image/*" multiple hidden>
+              <div id="fotosPreview" class="thumbs"></div>
+              <p class="eyebrow" style="margin:12px 0 0">A primeira fotografia é a principal. Use "Principal" para reordenar.</p>
+            </div>
+            <div class="campo"><label for="pNome">Nome</label><input id="pNome" required></div>
+            <div class="campo"><label for="pSlug">Slug (opcional)</label><input id="pSlug"></div>
+            <div class="campo largo"><label for="pDescricao">Descrição</label><textarea id="pDescricao" rows="4"></textarea></div>
+            <div class="campo"><label for="pMateriais">Materiais</label><input id="pMateriais"></div>
+            <div class="campo"><label for="pDimensoes">Dimensões</label><input id="pDimensoes"></div>
+            <div class="campo">
+              <label for="pCategoria">Categoria</label>
+              <select id="pCategoria">
+                <option value="Acessórios">Acessórios</option>
+                <option value="Bolsas">Bolsas</option>
+                <option value="Casa">Casa</option>
+                <option value="Joias">Joias</option>
+                <option value="Vestuário">Vestuário</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="pStatus">Status</label>
+              <select id="pStatus">
+                <option value="Disponível">Disponível</option>
+                <option value="Esgotado">Esgotado</option>
+                <option value="Rascunho">Rascunho</option>
+              </select>
+            </div>
+            <div class="campo"><label for="pEstoque">Estoque</label><input id="pEstoque" type="number" min="0" value="0"></div>
+            <div class="campo"><label for="pPreco">Preço</label><input id="pPreco" type="number" min="0" step="0.01"></div>
+            <div class="campo"><label for="pPrecoPromocional">Preço promocional</label><input id="pPrecoPromocional" type="number" min="0" step="0.01"></div>
+            <div class="campo">
+              <label for="pDestaque"><input id="pDestaque" type="checkbox" style="width:auto;margin-right:8px">Destaque</label>
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:10px">
+            <button type="submit" class="btn btn-gold">Salvar anúncio</button>
+            <button type="button" id="btnCancelar" class="btn btn-outline">Cancelar</button>
+          </div>
+        </form>
+      </section>
+
+      <section data-section="pedidos" style="display:none">
+        <p class="eyebrow">Atendimento</p>
+        <h1>Pedidos</h1>
+        <div id="listaPedidos"></div>
+      </section>
+
+      <section data-section="config" style="display:none">
+        <p class="eyebrow">Vitrine</p>
+        <h1>Configurações</h1>
+        <form id="formConfig">
+          <div class="form-grid">
+            <div class="campo"><label for="cfgWhatsapp">WhatsApp</label><input id="cfgWhatsapp" inputmode="numeric"></div>
+            <div class="campo"><label for="cfgCheckout">URL do checkout</label><input id="cfgCheckout" type="url"></div>
+            <div class="campo largo"><label for="cfgMensagem">Mensagem padrão</label><textarea id="cfgMensagem" rows="3"></textarea></div>
+            <div class="campo largo"><label for="cfgTitulo">Título da home</label><input id="cfgTitulo"></div>
+            <div class="campo largo"><label for="cfgTextoHome">Texto da home</label><textarea id="cfgTextoHome" rows="3"></textarea></div>
+            <div class="campo largo"><label for="cfgTextoBanner">Texto do banner</label><textarea id="cfgTextoBanner" rows="3"></textarea></div>
+          </div>
+          <button type="submit" class="btn btn-gold">Salvar configurações</button>
+        </form>
+      </section>
+
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script type="module" src="./assets/app.js"></script>
+</body>
+</html>
